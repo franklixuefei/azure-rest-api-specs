@@ -117,7 +117,7 @@ using Microsoft.Chaos;
 @@clientName(PermissionsFix, "ChaosPermissionsFixData", "csharp");
 @@clientName(PermissionsFixProperties.whatIfMode, "IsWhatIfMode", "csharp");
 @@clientName(Recommendation, "ChaosScenarioRecommendation", "csharp");
-@@clientName(Validation, "ChaosScenarioValidationData", "csharp");
+@@clientName(Validation, "ChaosScenarioValidation", "csharp");
 @@clientName(WorkspaceEvaluation, "ChaosWorkspaceTemplateEvaluation", "csharp");
 @@clientName(
   LegacyWorkspaceEvaluation,

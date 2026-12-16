@@ -30,9 +30,21 @@ The December Scenario CreateOrUpdate, run GET and Action-association LIST exampl
 
 The illustrative GET/LIST results use a frozen definition whose authored Action names include `restartSecondaryVm`, `shutdownPrimaryVm`, `restartPrimaryVm`, `shutdownMissingVm` and `shutdownEmptyScaleSet`. The CreateOrUpdate sample illustrates an independent definition with zone-shutdown, Redis-failover and runbook Actions. Do not validate a result's captured names by joining them to a different or current mutable definition.
 
-The same error models apply to `ValidationProperties.validationErrors` and `ScenarioRunProperties.executionErrors`. The initial validation POST remains bodyless `202`; these additions do not introduce a validation GET, new route, response status or polling pattern. Per-Action errors, warnings, failure suppression and all other existing features remain available.
+The same error models apply to `ValidationProperties.validationErrors` and `ScenarioRunProperties.executionErrors`. Per-Action errors, warnings, failure suppression and all other existing features remain available.
 
 This section defines the versioned contract, not deployed implementation or release acceptance. Gateway projection, Action-association evidence, SDK and Portal consumption, and rollout require their own implementation and validation. Generating models does not by itself replace runtime `"-1"` values or prove complete association.
+
+## Retained scenario-configuration validations in 2026-12-01
+
+In `2026-12-01`, each validation of a scenario configuration is a retained, read-only result at `.../configurations/{scenarioConfigurationName}/validations/{validationName}`. Earlier versions keep their existing validation contract.
+
+- `ScenarioConfigurations_Validate` still returns a bodyless `202`. Its `Location` is an operation-bound polling URL, distinct from the retained validation resource. When polling completes, it returns the typed `Validation` result.
+- `RequiresAttention` (for example, a known permission denial) and `NoResolvedResources` are completed verdicts that return the typed result with their details. They are not failed operations.
+- When processing fails or is canceled, polling returns a standard Azure error. When available, `error.target` is the canonical retained validation ID. The retained result then reports `Failed` or `Canceled`.
+- `ScenarioConfigurationValidations_Get` returns `200` with the current representation, including while processing. It is not an LRO polling endpoint. `latest` is an alias for the most recently durably admitted validation and responses carry the canonical ID. `latest` can change when another validation is admitted; it does not identify, or recover, the validation started by a particular request.
+- `ScenarioConfigurationValidations_List` pages retained validations using an opaque `nextLink`. `latest` is not a separate collection entry. Listing does not extend retention.
+
+The validation examples use illustrative Action names; do not validate them by joining to a different or current mutable definition. Retention duration, Portal and SDK consumption, and rollout are outside this contract.
 
 ## Conditional PUT in 2026-11-01
 
