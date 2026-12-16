@@ -3948,7 +3948,7 @@
         "tags": [
           "ScenarioConfigurations"
         ],
-        "description": "Starts validation of the scenario configuration. The initial 202 has no body. Poll the operation-bound Location URL, which is distinct from the retained validation resource, until completion. A completed validation returns the typed result, including RequiresAttention and NoResolvedResources verdicts with their details. Failed or canceled processing returns an Azure error whose target identifies the retained validation resource when available. Ordinary validation reads return the current resource while retained; the latest alias does not identify the validation started by a particular request.",
+        "description": "Starts validation of the scenario configuration. The initial 202 has no body. Poll the operation-bound Location URL, which is distinct from the retained validation resource, until completion. A completed validation returns the typed result, including RequiresAttention and NoResolvedResources verdicts with their details. If processing fails or is canceled after admission, polling returns an Azure error whose target identifies the retained validation resource when available; the initial request returns an error only when it is rejected before a validation is admitted. Ordinary validation reads return the current resource while retained; the latest alias does not identify the validation started by a particular request.",
         "parameters": [
           {
             "$ref": "../../../../../../common-types/resource-management/v6/types.json#/parameters/ApiVersionParameter"
@@ -7965,7 +7965,7 @@
           {
             "name": "Succeeded",
             "value": "Succeeded",
-            "description": "Validation completed successfully and the scenario is ready to execute."
+            "description": "Validation completed successfully and the scenario was ready to execute when it was validated. This does not establish current readiness or approval."
           },
           {
             "name": "Failed",
@@ -8280,7 +8280,7 @@
         },
         "executionPlanJson": {
           "type": "string",
-          "description": "Execution plan created from validation. This plan will be executed as-is on next scenario execution."
+          "description": "The execution plan recorded by this validation. It describes the plan at validation time; this retained result does not establish which plan a later scenario execution uses."
         },
         "endTime": {
           "type": "string",

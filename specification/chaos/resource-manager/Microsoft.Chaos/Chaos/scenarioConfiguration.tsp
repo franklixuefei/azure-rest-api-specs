@@ -82,7 +82,7 @@ interface ScenarioConfigurations {
   >;
 
   /**
-   * Starts validation of the scenario configuration. The initial 202 has no body. Poll the operation-bound Location URL, which is distinct from the retained validation resource, until completion. A completed validation returns the typed result, including RequiresAttention and NoResolvedResources verdicts with their details. Failed or canceled processing returns an Azure error whose target identifies the retained validation resource when available. Ordinary validation reads return the current resource while retained; the latest alias does not identify the validation started by a particular request.
+   * Starts validation of the scenario configuration. The initial 202 has no body. Poll the operation-bound Location URL, which is distinct from the retained validation resource, until completion. A completed validation returns the typed result, including RequiresAttention and NoResolvedResources verdicts with their details. If processing fails or is canceled after admission, polling returns an Azure error whose target identifies the retained validation resource when available; the initial request returns an error only when it is rejected before a validation is admitted. Ordinary validation reads return the current resource while retained; the latest alias does not identify the validation started by a particular request.
    */
   @added(Microsoft.Chaos.Versions.v2026_12_01)
   @sharedRoute

@@ -118,6 +118,7 @@ using Microsoft.Chaos;
 @@clientName(PermissionsFixProperties.whatIfMode, "IsWhatIfMode", "csharp");
 @@clientName(Recommendation, "ChaosScenarioRecommendation", "csharp");
 @@clientName(Validation, "ChaosScenarioValidation", "csharp");
+@@clientName(LegacyValidation, "ChaosScenarioValidationData", "csharp");
 @@clientName(WorkspaceEvaluation, "ChaosWorkspaceTemplateEvaluation", "csharp");
 @@clientName(
   LegacyWorkspaceEvaluation,

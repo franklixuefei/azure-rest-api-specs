@@ -265,6 +265,14 @@ model ValidationProperties {
   /**
    * Execution plan created from validation. This plan will be executed as-is on next scenario execution.
    */
+  @removed(Versions.v2026_12_01)
+  @renamedFrom(Versions.v2026_12_01, "executionPlanJson")
+  executionPlanJsonBeforeRetainedReads?: string;
+
+  /**
+   * The execution plan recorded by this validation. It describes the plan at validation time; this retained result does not establish which plan a later scenario execution uses.
+   */
+  @added(Versions.v2026_12_01)
   executionPlanJson?: string;
 
   /**
@@ -667,7 +675,7 @@ union ScenarioValidationState {
   NoResolvedResources: "NoResolvedResources",
 
   /**
-   * Validation completed successfully and the scenario is ready to execute.
+   * Validation completed successfully and the scenario was ready to execute when it was validated. This does not establish current readiness or approval.
    */
   Succeeded: "Succeeded",
 

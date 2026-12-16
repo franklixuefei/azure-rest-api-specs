@@ -12,17 +12,8 @@
   "responses": {
     "202": {
       "headers": {
-        "Location": "https://management.azure.com/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/providers/Microsoft.Chaos/locations/eastus/scenarioValidationOperationResults/00000000-0000-0000-0000-000000001101?api-version=2026-12-01",
+        "Location": "https://management.azure.com/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/providers/Microsoft.Chaos/locations/eastus/operationResults/00000000-0000-0000-0000-000000001101?api-version=2026-12-01",
         "Retry-After": 10
-      }
-    },
-    "default": {
-      "body": {
-        "error": {
-          "code": "ValidationFailed",
-          "message": "Validation processing failed. Read the retained validation for available diagnostics.",
-          "target": "/subscriptions/6b052e15-03d3-4f17-b2e1-be7f07588291/resourceGroups/exampleRG/providers/Microsoft.Chaos/workspaces/exampleWorkspace/scenarios/vm-safety-check/configurations/vm-safety-config/validations/00000000-0000-0000-0000-000000000105"
-        }
       }
     }
   }
