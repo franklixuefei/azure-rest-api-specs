@@ -310,8 +310,8 @@ model ScenarioErrors {
   /**
    * Any permission errors associated with the scenario run.
    */
-  @removed(Versions.v2027_01_01)
-  @renamedFrom(Versions.v2027_01_01, "permission")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "permission")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
   permissionErrors: PermissionError[];
@@ -319,7 +319,7 @@ model ScenarioErrors {
   /**
    * Recorded permission error causes for this result. Multiple items can refer to the same resource.
    */
-  @added(Versions.v2027_01_01)
+  @added(Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read)
   @identifiers(#[])
   permission: PermissionError[];
@@ -327,8 +327,8 @@ model ScenarioErrors {
   /**
    * Any resource state errors associated with the scenario run.
    */
-  @removed(Versions.v2027_01_01)
-  @renamedFrom(Versions.v2027_01_01, "resource")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "resource")
   @visibility(Lifecycle.Read)
   @identifiers(#["resourceId"])
   resourceStateErrors: ResourceStateError[];
@@ -336,7 +336,7 @@ model ScenarioErrors {
   /**
    * Recorded resource error causes for this result. Multiple items can refer to the same resource.
    */
-  @added(Versions.v2027_01_01)
+  @added(Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read)
   @identifiers(#[])
   resource: ResourceStateError[];
@@ -389,7 +389,7 @@ model PermissionError {
    * Authored Actions associated with this specific error cause. Omitted when no association information is available.
    * This property is omitted from workspace discovery permission warnings.
    */
-  @added(Versions.v2027_01_01)
+  @added(Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read)
   actionAssociation?: ScenarioErrorActionAssociation;
 }
@@ -424,8 +424,8 @@ model ResourceStateError {
   /**
    * The error code.
    */
-  @removed(Versions.v2027_01_01)
-  @renamedFrom(Versions.v2027_01_01, "errorCode")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "errorCode")
   @typeChangedFrom(Versions.v2026_11_01, int32)
   @visibility(Lifecycle.Read)
   legacyErrorCode: string;
@@ -434,7 +434,7 @@ model ResourceStateError {
    * A Chaos-authored resource error code. This API version returns `UnclassifiedResourceError` instead of the legacy `"-1"` sentinel. Use `errorMessage` for available details about the failure.
    * Clients must tolerate unknown future string values. This code is not a provider-native code or permission classification and does not establish authorization, successful execution, or cleanup.
    */
-  @added(Versions.v2027_01_01)
+  @added(Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read)
   errorCode: string;
 
@@ -453,7 +453,7 @@ model ResourceStateError {
   /**
    * Authored Actions associated with this specific error cause. Omitted when no association information is available.
    */
-  @added(Versions.v2027_01_01)
+  @added(Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read)
   actionAssociation?: ScenarioErrorActionAssociation;
 }
@@ -461,7 +461,7 @@ model ResourceStateError {
 /**
  * Recorded attribution of one error cause to authored scenario Actions. Association does not authorize role assignments or establish successful fault execution or cleanup.
  */
-@added(Versions.v2027_01_01)
+@added(Versions.v2027_01_01_preview)
 model ScenarioErrorActionAssociation {
   /**
    * Whether the complete contributor set is recorded. Check this first: only Complete makes actions meaningful. Any other value, including an unknown future value, establishes nothing about which authored Actions contributed, whether actions is absent or empty.
@@ -480,7 +480,7 @@ model ScenarioErrorActionAssociation {
 /**
  * An authored Action that contributed to a specific error cause in this result.
  */
-@added(Versions.v2027_01_01)
+@added(Versions.v2027_01_01_preview)
 model ScenarioErrorActionReference {
   /**
    * The exact ScenarioAction.name from the scenario definition snapshot used to produce this result, not the provider fault/version actionId or a name resolved from the current mutable scenario.
@@ -498,7 +498,7 @@ model ScenarioErrorActionReference {
 /**
  * Availability of the complete authored-Action contributor set for an error cause.
  */
-@added(Versions.v2027_01_01)
+@added(Versions.v2027_01_01_preview)
 union ScenarioErrorActionAssociationStatus {
   string,
 
@@ -521,7 +521,7 @@ union ScenarioErrorActionAssociationStatus {
 /**
  * The stage in which an authored Action contributed to an error cause.
  */
-@added(Versions.v2027_01_01)
+@added(Versions.v2027_01_01_preview)
 union ScenarioErrorActionRelation {
   string,
 
