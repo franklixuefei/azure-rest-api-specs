@@ -211,8 +211,8 @@ model ResourceTargetingCriteria {
 
 @parentResource(ScenarioConfiguration)
 @singleton("latest")
-@removed(Versions.v2027_01_01)
-@renamedFrom(Versions.v2027_01_01, "Validation")
+@removed(Versions.v2027_01_01_preview)
+@renamedFrom(Versions.v2027_01_01_preview, "Validation")
 model LegacyValidation is ProxyResource<ValidationProperties> {
   ...ResourceNameParameter<
     Resource = LegacyValidation,
@@ -224,7 +224,7 @@ model LegacyValidation is ProxyResource<ValidationProperties> {
 /**
  * A retained scenario-configuration validation result.
  */
-@added(Versions.v2027_01_01)
+@added(Versions.v2027_01_01_preview)
 @parentResource(ScenarioConfiguration)
 model Validation is ProxyResource<ValidationProperties> {
   ...ResourceNameParameter<
@@ -243,8 +243,8 @@ model ValidationProperties {
   /**
    * The scenario validation status.
    */
-  @removed(Versions.v2027_01_01)
-  @renamedFrom(Versions.v2027_01_01, "status")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "status")
   @visibility(Lifecycle.Read)
   @lroStatus
   statusBeforeRetainedReads: LegacyScenarioValidationState;
@@ -252,7 +252,7 @@ model ValidationProperties {
   /**
    * The validation status. RequiresAttention and NoResolvedResources are completed verdicts, not processing failures. Failed and Canceled mean that processing ended without a verdict.
    */
-  @added(Versions.v2027_01_01)
+  @added(Versions.v2027_01_01_preview)
   @visibility(Lifecycle.Read)
   status: ScenarioValidationState;
 
@@ -265,14 +265,14 @@ model ValidationProperties {
   /**
    * Execution plan created from validation. This plan will be executed as-is on next scenario execution.
    */
-  @removed(Versions.v2027_01_01)
-  @renamedFrom(Versions.v2027_01_01, "executionPlanJson")
+  @removed(Versions.v2027_01_01_preview)
+  @renamedFrom(Versions.v2027_01_01_preview, "executionPlanJson")
   executionPlanJsonBeforeRetainedReads?: string;
 
   /**
    * The execution plan recorded by this validation. It describes the plan at validation time; this retained result does not establish which plan a later scenario execution uses.
    */
-  @added(Versions.v2027_01_01)
+  @added(Versions.v2027_01_01_preview)
   executionPlanJson?: string;
 
   /**
@@ -453,8 +453,8 @@ model ResourceStateError {
 /**
  * Enum of the scenario validation state.
  */
-@removed(Versions.v2027_01_01)
-@renamedFrom(Versions.v2027_01_01, "ScenarioValidationState")
+@removed(Versions.v2027_01_01_preview)
+@renamedFrom(Versions.v2027_01_01_preview, "ScenarioValidationState")
 union LegacyScenarioValidationState {
   string,
 
@@ -507,7 +507,7 @@ union LegacyScenarioValidationState {
 /**
  * The status of a scenario-configuration validation.
  */
-@added(Versions.v2027_01_01)
+@added(Versions.v2027_01_01_preview)
 union ScenarioValidationState {
   string,
 
